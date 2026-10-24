@@ -1,0 +1,6 @@
+#!/bin/sh
+# Remet l'identité CBIRDU après chaque opération dpkg
+SRC=/usr/share/cbirdu/os-release
+[ -f "$SRC" ] || exit 0
+cmp -s "$SRC" /usr/lib/os-release || cp "$SRC" /usr/lib/os-release
+[ "$(readlink /etc/os-release)" = "../usr/lib/os-release" ] || ln -sf ../usr/lib/os-release /etc/os-release

@@ -1,0 +1,9 @@
+binary/
+chroot/
+cache/
+.build/
+*.iso
+*.img
+chroot.*
+binary.modified_timestamps
+live-image-amd64.*
