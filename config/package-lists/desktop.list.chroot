@@ -1,0 +1,8 @@
+task-xfce-desktop
+curl
+wget
+git
+network-manager
+net-tools
+calamares
+calamares-settings-debian

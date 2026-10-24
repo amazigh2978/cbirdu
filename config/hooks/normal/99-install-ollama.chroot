@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+
+echo "=== Installation d'Ollama ==="
+# Vérification de l'espace disque (au moins 2 Go libres)
+if [ $(df -P / | tail -1 | awk '{print $4}') -lt 2000000 ]; then
+    echo "Erreur: Espace disque insuffisant pour installer Ollama."
+    exit 1
+fi
+
+curl -fsSL https://ollama.com/install.sh | sh
+systemctl enable ollama
+
+# On télécharge un petit modèle (gemma2:2b est plus léger que llama3)
+# et on attend que le service soit prêt
+echo "=== Téléchargement du modèle Gemma 2B ==="
+ollama serve &
+OLLAMA_PID=$!
+sleep 10
+ollama pull gemma2:2b
+kill $OLLAMA_PID || true
+
+echo "=== Installation d'Ollama terminée ==="

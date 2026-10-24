@@ -1,0 +1,23 @@
+---
+componentName: cbirdu
+
+strings:
+    productName:         "CBIRDU Linux"
+    shortProductName:    "CBIRDU"
+    version:             "2976.01"
+    shortVersion:        "2976.01"
+    versionedName:       "CBIRDU Linux 2976.01"
+    shortVersionedName:  "CBIRDU 2976.01"
+    bootloaderEntryName: "CBIRDU Linux"
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+
+style:
+    sidebarBackground:    "#1a1a1a"
+    sidebarText:          "#FFFFFF"
+    sidebarTextSelect:    "#00ffcc"

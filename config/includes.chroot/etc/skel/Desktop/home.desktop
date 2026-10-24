@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Home
+Comment=Ouvrir votre dossier personnel
+Exec=thunar /home/user
+Icon=user-home
+Terminal=false
+Categories=System;
