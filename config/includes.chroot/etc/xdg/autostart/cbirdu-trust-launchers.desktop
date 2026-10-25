@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=CBIRDU launchers
+Exec=/usr/local/bin/cbirdu-trust-launchers
+Terminal=false
+NoDisplay=true
