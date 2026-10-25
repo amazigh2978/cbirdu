@@ -4,7 +4,7 @@
 LB_ARCHITECTURE="amd64"
 
 # Select distribution to use
-LB_DISTRIBUTION="trixie"
+LB_DISTRIBUTION="kali-rolling"
 
 # Select parent distribution to use
 LB_PARENT_DISTRIBUTION=""

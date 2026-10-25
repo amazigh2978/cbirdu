@@ -4,10 +4,10 @@ componentName: cbirdu
 strings:
     productName:         "CBIRDU Linux"
     shortProductName:    "CBIRDU"
-    version:             "2976.01"
-    shortVersion:        "2976.01"
-    versionedName:       "CBIRDU Linux 2976.01"
-    shortVersionedName:  "CBIRDU 2976.01"
+    version:             "2976.1"
+    shortVersion:        "2976.1"
+    versionedName:       "CBIRDU Linux 2976.1"
+    shortVersionedName:  "CBIRDU 2976.1"
     bootloaderEntryName: "CBIRDU Linux"
 
 images:
@@ -15,6 +15,7 @@ images:
     productIcon:         "icon.png"
     productWelcome:      "welcome.png"
 
+slideshowAPI: 2
 slideshow:               "show.qml"
 
 style:
