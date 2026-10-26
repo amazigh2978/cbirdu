@@ -1,0 +1,15 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+bg = Image("background.png");
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+iw = bg.GetWidth();
+ih = bg.GetHeight();
+
+scale = sw / iw;
+if (sh / ih > scale) scale = sh / ih;
+
+bg = bg.Scale(iw * scale, ih * scale);
+sprite = Sprite(bg);
+sprite.SetPosition((sw - bg.GetWidth()) / 2, (sh - bg.GetHeight()) / 2, -100);

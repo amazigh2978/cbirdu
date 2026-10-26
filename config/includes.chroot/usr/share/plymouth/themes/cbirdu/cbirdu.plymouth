@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=CBIRDU
+Description=Ecran de demarrage de CBIRDU Linux
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/cbirdu
+ScriptFile=/usr/share/plymouth/themes/cbirdu/cbirdu.script

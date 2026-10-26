@@ -1,10 +1,17 @@
 #!/bin/sh
-# Marque les lanceurs du bureau comme fiables et retire "Install Debian"
+# Marque les lanceurs du bureau comme fiables, retire "Install Debian",
+# et retire l'icone d'installation hors session live
 sleep 3
 DESK="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+LIVE=0
+[ -e /run/live/medium ] && LIVE=1
 for f in "$DESK"/*.desktop; do
   [ -f "$f" ] || continue
   if grep -q '^Name=Install Debian' "$f"; then
+    rm -f "$f"
+    continue
+  fi
+  if [ "$LIVE" = "0" ] && [ "$(basename "$f")" = "installer-cbirdu.desktop" ]; then
     rm -f "$f"
     continue
   fi
