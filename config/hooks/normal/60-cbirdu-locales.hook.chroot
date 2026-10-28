@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ -f /etc/locale.gen ] && command -v locale-gen > /dev/null 2>&1; then
+  sed -i -E 's/^#[[:space:]]*(ber_DZ|ber_MA|kab_DZ)\.UTF-8[[:space:]]+UTF-8/\1.UTF-8 UTF-8/' /etc/locale.gen
+  locale-gen
+fi
