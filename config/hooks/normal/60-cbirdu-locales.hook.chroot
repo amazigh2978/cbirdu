@@ -1,6 +1,15 @@
 #!/bin/sh
-set -e
-if [ -f /etc/locale.gen ] && command -v locale-gen > /dev/null 2>&1; then
-  sed -i -E 's/^#[[:space:]]*(ber_DZ|ber_MA|kab_DZ)\.UTF-8[[:space:]]+UTF-8/\1.UTF-8 UTF-8/' /etc/locale.gen
-  locale-gen
+# Ajoute les locales tamazight a locale.gen (elles n'y figurent pas par defaut)
+if command -v locale-gen > /dev/null 2>&1; then
+  touch /etc/locale.gen
+  for l in ber_DZ ber_MA kab_DZ; do
+    if [ -f "/usr/share/i18n/locales/$l" ]; then
+      sed -i -E "s/^#[[:space:]]*$l\.UTF-8[[:space:]]+UTF-8/$l.UTF-8 UTF-8/" /etc/locale.gen
+      grep -q "^$l\.UTF-8 UTF-8" /etc/locale.gen || echo "$l.UTF-8 UTF-8" >> /etc/locale.gen
+    else
+      echo "Locale $l absente de /usr/share/i18n/locales : ignoree"
+    fi
+  done
+  locale-gen || echo "locale-gen a echoue : locales tamazight non generees"
 fi
+exit 0
