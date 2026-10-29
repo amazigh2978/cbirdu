@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Verrouillage numerique
+Exec=numlockx on
+Terminal=false
+NoDisplay=true
