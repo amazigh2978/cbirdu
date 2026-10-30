@@ -1,0 +1,14 @@
+#!/bin/sh
+# Pour chaque lanceur "Install Debian", cree dans /usr/local/share/applications
+# un lanceur de meme nom, cache. Il prend le pas sur celui de /usr/share
+# et survit aux mises a jour des paquets.
+mkdir -p /usr/local/share/applications
+for f in /usr/share/applications/*.desktop; do
+  [ -f "$f" ] || continue
+  grep -q '^Name=Install Debian' "$f" || continue
+  b=$(basename "$f")
+  printf '[Desktop Entry]\nType=Application\nName=Install Debian\nNoDisplay=true\n' \
+    > "/usr/local/share/applications/$b"
+  echo "Lanceur masque : $b"
+done
+exit 0
