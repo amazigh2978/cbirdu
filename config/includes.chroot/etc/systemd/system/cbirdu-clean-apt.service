@@ -1,0 +1,11 @@
+[Unit]
+Description=Retire la source apt de l'ISO apres installation
+ConditionPathExists=!/run/live/medium/live
+Before=apt-daily.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/cbirdu-clean-apt
+
+[Install]
+WantedBy=multi-user.target

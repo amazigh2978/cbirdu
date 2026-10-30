@@ -1,0 +1,17 @@
+#!/bin/sh
+# Retire des sources apt les references a l'ISO quand elle n'est plus presente
+[ -d /run/live/medium/live ] && exit 0
+
+for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
+  [ -f "$f" ] || continue
+  if grep -q "run/live/medium" "$f"; then
+    sed -i '\|run/live/medium|d' "$f"
+  fi
+done
+
+for f in /etc/apt/sources.list.d/*.sources; do
+  [ -f "$f" ] || continue
+  grep -q "run/live/medium" "$f" || continue
+  awk 'BEGIN { RS = ""; ORS = "\n\n" } !/run\/live\/medium/' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+done
+exit 0
