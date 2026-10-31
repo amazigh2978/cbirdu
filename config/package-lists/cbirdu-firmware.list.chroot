@@ -1,0 +1,11 @@
+firmware-linux
+firmware-amd-graphics
+firmware-nvidia-graphics
+firmware-nvidia-gsp
+firmware-misc-nonfree
+firmware-realtek
+firmware-iwlwifi
+firmware-atheros
+firmware-mediatek
+amd64-microcode
+intel-microcode
