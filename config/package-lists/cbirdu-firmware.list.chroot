@@ -1,11 +1,12 @@
-firmware-linux
+# Cartes graphiques
 firmware-amd-graphics
 firmware-nvidia-graphics
 firmware-nvidia-gsp
-firmware-misc-nonfree
+# Reseau et wifi
 firmware-realtek
 firmware-iwlwifi
 firmware-atheros
 firmware-mediatek
+# Microcode des processeurs
 amd64-microcode
 intel-microcode
