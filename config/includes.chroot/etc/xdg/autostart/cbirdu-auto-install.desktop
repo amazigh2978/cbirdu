@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Installer CBIRDU Linux (automatique)
+Exec=/usr/local/bin/cbirdu-auto-install
+Terminal=false
+NoDisplay=true

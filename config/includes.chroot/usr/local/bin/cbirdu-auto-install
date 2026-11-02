@@ -1,0 +1,5 @@
+#!/bin/sh
+# Ouvre Calamares si le live a ete demarre avec l'entree "Installer CBIRDU Linux"
+grep -qw 'cbirdu.install=1' /proc/cmdline || exit 0
+sleep 6
+exec sudo -E calamares
