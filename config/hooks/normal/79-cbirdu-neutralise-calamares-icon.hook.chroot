@@ -1,0 +1,10 @@
+#!/bin/sh
+# Neutralise le script Debian qui copie l'icone "Install Debian" sur le bureau
+# (il tourne aussi dans le systeme installe). Le script d'origine est mis de cote
+# avec dpkg-divert pour survivre aux mises a jour du paquet.
+set -e
+[ -f /usr/bin/add-calamares-desktop-icon ] || exit 0
+dpkg-divert --local --rename --add /usr/bin/add-calamares-desktop-icon
+printf '#!/bin/sh\nexit 0\n' > /usr/bin/add-calamares-desktop-icon
+chmod 755 /usr/bin/add-calamares-desktop-icon
+exit 0
