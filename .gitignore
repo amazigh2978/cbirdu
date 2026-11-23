@@ -1,9 +1,17 @@
-binary/
+# Résultats de compilation live-build
 chroot/
+binary/
 cache/
 .build/
 *.iso
 *.img
-chroot.*
+*.qcow2
+*.log
+*.contents
+*.files
+*.packages
+live-image-*
+# Sauvegardes locales
+sauvegarde_branding/
 binary.modified_timestamps
-live-image-amd64.*
+chroot.packages.*
