@@ -2,8 +2,8 @@
 set -e
 
 echo "=== Installation d'Ollama ==="
-# Vérification de l'espace disque (au moins 2 Go libres)
-if [ $(df -P / | tail -1 | awk '{print $4}') -lt 2000000 ]; then
+# Verification de l'espace disque (au moins 2 Go libres)
+if [ "$(df -P / | tail -1 | awk '{print $4}')" -lt 2000000 ]; then
     echo "Erreur: Espace disque insuffisant pour installer Ollama."
     exit 1
 fi
@@ -11,13 +11,38 @@ fi
 curl -fsSL https://ollama.com/install.sh | sh
 systemctl enable ollama
 
-# On télécharge un petit modèle (gemma2:2b est plus léger que llama3)
-# et on attend que le service soit prêt
-echo "=== Téléchargement du modèle Gemma 2B ==="
-ollama serve &
+# Modele embarque : serveur temporaire sur un port prive, pour ne pas
+# parler a l'Ollama de la machine de compilation (port 11434 partage).
+echo "=== Telechargement du modele Gemma 2B ==="
+MODELS=/usr/share/ollama/.ollama/models
+mkdir -p "$MODELS"
+export OLLAMA_MODELS="$MODELS"
+export OLLAMA_HOST=127.0.0.1:11435
+ollama serve > /tmp/ollama-build.log 2>&1 &
 OLLAMA_PID=$!
-sleep 10
-ollama pull gemma2:2b
-kill $OLLAMA_PID || true
 
-echo "=== Installation d'Ollama terminée ==="
+# Attend que le serveur temporaire reponde (60 s maximum)
+i=0
+until ollama list >/dev/null 2>&1; do
+    i=$((i+1))
+    if [ "$i" -ge 60 ]; then
+        echo "Erreur: le serveur Ollama temporaire ne repond pas."
+        cat /tmp/ollama-build.log
+        kill "$OLLAMA_PID" 2>/dev/null || true
+        exit 1
+    fi
+    sleep 1
+done
+
+ollama pull gemma2:2b
+kill "$OLLAMA_PID" 2>/dev/null || true
+wait "$OLLAMA_PID" 2>/dev/null || true
+chown -R ollama:ollama /usr/share/ollama 2>/dev/null || true
+
+# Verification : le modele doit etre dans l'image
+if [ ! -d "$MODELS/manifests" ]; then
+    echo "Erreur: le modele gemma2:2b n'est pas dans l'image."
+    exit 1
+fi
+du -sh "$MODELS"
+echo "=== Installation d'Ollama terminee ==="
