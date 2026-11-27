@@ -1,0 +1,8 @@
+[Unit]
+Description=CBIRDU fix refind
+After=local-fs.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/cbirdu-fix-refind.sh
+[Install]
+WantedBy=multi-user.target
