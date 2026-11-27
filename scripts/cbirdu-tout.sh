@@ -244,15 +244,19 @@ sudo lb clean
 lb config
 git checkout -- config/
 # Plusieurs essais : les paquets deja telecharges restent en cache
+: > build.log
 ESSAIS=3
 for i in $(seq 1 $ESSAIS); do
-  if sudo lb build 2>&1 | tee build.log; then
+  if sudo lb build 2>&1 | tee -a build.log; then
     break
   fi
   if [ "$i" -lt "$ESSAIS" ]; then
     echo
     echo "Echec de la compilation (essai $i sur $ESSAIS). Nouvel essai dans 20 s."
     echo "Les paquets deja telecharges sont gardes en cache."
+    sudo lb clean
+    lb config
+    git checkout -- config/
     sleep 20
   fi
 done
