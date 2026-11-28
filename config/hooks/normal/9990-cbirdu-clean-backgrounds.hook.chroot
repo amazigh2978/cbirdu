@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+# Nettoie les fonds Debian, garde seulement CBIRDU
+find /usr/share/backgrounds -mindepth 1 -maxdepth 1 ! -name cbirdu ! -name xfce -exec rm -rf {} +
+find /usr/share/backgrounds/xfce -type f ! -name CBIRDU_003.jpg -delete
+cp /usr/share/backgrounds/cbirdu/CBIRDU_003.jpg /usr/share/backgrounds/xfce/CBIRDU_003.jpg
