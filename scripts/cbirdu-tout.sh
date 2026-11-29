@@ -119,7 +119,7 @@ grep -n "services" "$S" || echo "  (aucune)"
 
 # ---------------------------------------------------------------------------
 etape "4/7  Toute la collection d'images -> dossier cbirdu du bureau"
-BG="$INC/usr/share/backgrounds"
+BG="$INC/usr/share/backgrounds/xfce"
 mkdir -p "$BG"
 find "$COLL" -maxdepth 1 -type f \
   \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.bmp' \) \
