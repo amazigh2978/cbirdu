@@ -277,7 +277,7 @@ if cmp -s binary/isolinux/splash.png config/includes.binary/isolinux/splash.png;
 else
   echo "  MANQUANT  menu de demarrage (splash.png different ou absent)"
 fi
-verif "fond d'ecran par defaut"        chroot/usr/share/backgrounds/CBIRDU_003.jpg
+verif "fond d'ecran par defaut"        chroot/usr/share/backgrounds/xfce/CBIRDU_003.jpg
 verif "nom d'utilisateur live"         chroot/etc/live/config.conf.d/cbirdu.conf
 verif "diaporama Calamares"            chroot/etc/calamares/branding/cbirdu/show.qml
 verif "identite os-release"            chroot/usr/share/cbirdu/os-release
@@ -312,7 +312,7 @@ if grep -q '^include install.cfg' binary/isolinux/menu.cfg 2>/dev/null; then
 else
   echo "  OK        installateur Debian absent du menu BIOS"
 fi
-echo "  Images du dossier backgrounds : $(ls chroot/usr/share/backgrounds/*.jpg 2>/dev/null | wc -l)"
+echo "  Images du dossier backgrounds : $(ls chroot/usr/share/backgrounds/xfce/*.jpg 2>/dev/null | wc -l)"
 echo "  Lignes services de Calamares :"
 { grep -n "services" chroot/etc/calamares/settings.conf || true; } | sed 's/^/    /'
 
