@@ -6,7 +6,7 @@
 set -e
 set -o pipefail
 
-BUILD=/home/amcum/CBIRDU_Build
+BUILD=/mnt/cbirdu-build/CBIRDU_Build
 COLL=/home/amcum/Images/CBIRDU_collection
 NOM="CBIRDU_LINUX-2976.1"
 SANS_BUILD=0
