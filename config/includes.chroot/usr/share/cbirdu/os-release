@@ -1,7 +1,7 @@
 PRETTY_NAME="CBIRDU Linux 2976.1"
 NAME="CBIRDU Linux"
 VERSION_ID="2976.1"
-VERSION="2976.1 (trixie)"
-VERSION_CODENAME=trixie
+VERSION="2976.1"
 ID=cbirdu
 ID_LIKE=debian
+HOME_URL="https://github.com/amchoume/cbirdu"
