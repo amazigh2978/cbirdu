@@ -55,8 +55,8 @@ cp "$BIOS/splash.png" "$UEFI/splash.png"
 echo "OK : $IMG -> $BIOS/splash.png"
 
 # ---------------------------------------------------------------------------
-etape "2/7  Ecran de demarrage (remplace l'ecran bleu debian13) : CBIRDU_042"
-IMG=$(exiger "$COLL/CBIRDU_042.png")
+etape "2/7  Ecran de demarrage (remplace l'ecran bleu debian13) : CBIRDU_050"
+IMG=$(exiger "$COLL/CBIRDU_050.png")
 PLY="$INC/usr/share/plymouth/themes/cbirdu"
 mkdir -p "$PLY" config/hooks/normal config/package-lists
 $IM "$IMG" -background white -alpha remove -alpha off -resize '1920x1080>' -strip PNG24:"$PLY/background.png"
