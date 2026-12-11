@@ -8,7 +8,7 @@ if [ "$(df -P / | tail -1 | awk '{print $4}')" -lt 2000000 ]; then
     exit 1
 fi
 
-curl -fsSL https://ollama.com/install.sh | sh
+for i in 1 2 3 4 5; do curl -fsSL https://ollama.com/install.sh | sh; if [ $? -eq 0 ]; then break; fi; echo Tentative echouee; sleep 10; done
 systemctl enable ollama
 
 # Modele embarque : serveur temporaire sur un port prive, pour ne pas
