@@ -1,5 +1,5 @@
-Window.SetBackgroundTopColor(0, 0, 0);
-Window.SetBackgroundBottomColor(0, 0, 0);
+Window.SetBackgroundTopColor(232, 217, 176);
+Window.SetBackgroundBottomColor(232, 217, 176);
 
 bg = Image("background.png");
 sw = Window.GetWidth();
