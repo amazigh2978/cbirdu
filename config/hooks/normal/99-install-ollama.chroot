@@ -34,14 +34,14 @@ until ollama list >/dev/null 2>&1; do
     sleep 1
 done
 
-for i in 1 2 3 4 5; do ollama pull gemma2:2b && break; echo "Tentative pull echouee, nouvel essai"; sleep 10; done
+for i in 1 2 3 4 5; do ollama pull qwen2.5:7b && break; echo "Tentative pull echouee, nouvel essai"; sleep 10; done
 kill "$OLLAMA_PID" 2>/dev/null || true
 wait "$OLLAMA_PID" 2>/dev/null || true
 chown -R ollama:ollama /usr/share/ollama 2>/dev/null || true
 
 # Verification : le modele doit etre dans l'image
 if [ ! -d "$MODELS/manifests" ]; then
-    echo "Erreur: le modele gemma2:2b n'est pas dans l'image."
+    echo "Erreur: le modele qwen2.5:7b n'est pas dans l'image."
     exit 1
 fi
 du -sh "$MODELS"
