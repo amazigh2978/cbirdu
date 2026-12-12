@@ -13,7 +13,7 @@ systemctl enable ollama
 
 # Modele embarque : serveur temporaire sur un port prive, pour ne pas
 # parler a l'Ollama de la machine de compilation (port 11434 partage).
-echo "=== Telechargement du modele Gemma 2B ==="
+echo "=== Telechargement du modele Qwen ==="
 MODELS=/usr/share/ollama/.ollama/models
 mkdir -p "$MODELS"
 export OLLAMA_MODELS="$MODELS"
