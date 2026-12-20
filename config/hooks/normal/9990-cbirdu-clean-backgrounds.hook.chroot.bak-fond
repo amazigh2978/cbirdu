@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+# Nettoie les fonds Debian, garde xfce et cbirdu
+find /usr/share/backgrounds -mindepth 1 -maxdepth 1 ! -name xfce ! -name cbirdu -exec rm -rf {} +

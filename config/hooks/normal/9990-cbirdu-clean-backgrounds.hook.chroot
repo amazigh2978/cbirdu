@@ -2,3 +2,9 @@
 set -e
 # Nettoie les fonds Debian, garde xfce et cbirdu
 find /usr/share/backgrounds -mindepth 1 -maxdepth 1 ! -name xfce ! -name cbirdu -exec rm -rf {} +
+
+# Le fond par defaut Debian devient CBIRDU
+if [ -f /usr/share/images/desktop-base/CBIRDU_003.png ]; then
+  ln -sf CBIRDU_003.png /usr/share/images/desktop-base/default
+  ln -sf /usr/share/images/desktop-base/CBIRDU_003.png /usr/share/images/desktop-base/desktop-background
+fi
