@@ -1,29 +1,34 @@
 # CBIRDU Linux 2976.1
 
-Distribution personnalisée **basée sur Debian 13 « trixie »**, construite avec **live-build**.
+Distribution algérienne basée sur Debian, avec XFCE et l'assistant local Ollama intégré, sans internet.
+En français, tamazight et tifinagh : ⵛⴱⵉⵔⴷⵓ
 
-- Bureau XFCE, installateur Calamares
-- Mises à jour reçues uniquement de Debian (deb.debian.org, security.debian.org)
-- Tamazight : locales ber_DZ, ber_MA, kab_DZ, polices Tifinagh, Firefox en kabyle
+Site : https://cbirdu.amazigh-amuslim.workers.dev
 
-## Contenu du dépôt
+## Téléchargements
 
-- `config/` : configuration live-build (hooks, fichiers inclus, menus, installateur)
-- `scripts/` : scripts de personnalisation et de compilation (`cbirdu-tout.sh`)
-- `CBIRDU_fiche_projet.md` : fiche de projet détaillée
+| Édition | Pour qui | Assistant local | ISO |
+| --- | --- | --- | --- |
+| LIGHT | Machines modestes, environ 4 Go de RAM | qwen2.5:3b | [archive.org](https://archive.org/details/cbirdu-linux-light-2976.1) |
+| PRO | Machines puissantes | qwen2.5:7b | [archive.org](https://archive.org/details/cbirdu-linux-pro-2976.1) |
 
-L'image ISO n'est pas incluse dans ce dépôt (trop volumineuse).
+Essaie d'abord en session live avant d'installer.
 
-## Compiler l'ISO
+## Dans l'ISO
 
-Prérequis : un système Debian ou dérivé avec `live-build` installé et une connexion internet.
+- Bureau XFCE
+- Assistant local Ollama intégré
+- Clavier tifinagh
+- Paquets directement depuis les dépôts Debian
 
-    bash scripts/cbirdu-tout.sh --titre
+## Construire
 
-## Tester dans QEMU
+CBIRDU est construite avec live-build à partir de Debian.
+Le code est ici, sur [Codeberg](https://codeberg.org/amazigh/cbirdu) et sur [GitLab](https://gitlab.com/cbirdu-group/cbirdu).
 
-    qemu-system-x86_64 -enable-kvm -m 4G -cdrom CBIRDU_LINUX-2976.1.iso -boot d
+## Contact
 
-## État du projet
+- Email : cbirdu.linux@proton.me
+- YouTube : https://www.youtube.com/@CBIRDULinux
 
-Projet personnel en cours de développement. Testé dans QEMU ; les tests sur matériel réel ne sont pas terminés.
+Codé par amazigh et meta AI.
