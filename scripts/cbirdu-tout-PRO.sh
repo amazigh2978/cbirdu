@@ -429,7 +429,7 @@ done
 echo "Connexion OK (github.com, ollama.com)"
 sudo lb clean
 git checkout -- config/
-lb config --bootappend-live "boot=live components quiet splash nouveau.modeset=0 amdgpu.modeset=1" --bootappend-live-failsafe "boot=live components quiet splash nomodeset"
+lb config --apt-source-archives false --bootappend-live "boot=live components quiet splash nouveau.modeset=0 amdgpu.modeset=1" --bootappend-live-failsafe "boot=live components quiet splash nomodeset"
 sudo lb build 2>&1 | tee build.log
 
 if [ ! -f live-image-amd64.hybrid.iso ]; then
