@@ -6,3 +6,6 @@ network-manager
 net-tools
 calamares
 calamares-settings-debian
+openssh-server
+avahi-daemon
+rsync
