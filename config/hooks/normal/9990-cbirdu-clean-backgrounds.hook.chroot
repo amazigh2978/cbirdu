@@ -8,3 +8,10 @@ if [ -f /usr/share/images/desktop-base/CBIRDU_003.png ]; then
   ln -sf CBIRDU_003.png /usr/share/images/desktop-base/default
   ln -sf /usr/share/images/desktop-base/CBIRDU_003.png /usr/share/images/desktop-base/desktop-background
 fi
+
+# Fonds Debian/XFCE ajoutes par les paquets dans le dossier xfce : on ne garde que les notres
+find /usr/share/backgrounds/xfce -maxdepth 1 \( -type f -o -type l \) \
+  ! -iname 'bee*' ! -iname 'cbirdu*' \
+  ! -name 'Langue.jpg' ! -name 'Langue03.jpg' \
+  ! -name 'Screen1.jpg' ! -name 'wallpaper.jpg' \
+  -delete
