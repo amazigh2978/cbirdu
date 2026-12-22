@@ -429,6 +429,7 @@ done
 echo "Connexion OK (github.com, ollama.com)"
 sudo lb clean
 git checkout -- config/
+sed -i 's/qwen2.5:[37]b/qwen2.5:7b/g' config/hooks/normal/99-install-ollama.chroot
 lb config --apt-source-archives false --bootappend-live "boot=live components quiet splash nouveau.modeset=0 amdgpu.modeset=1" --bootappend-live-failsafe "boot=live components quiet splash nomodeset"
 sudo lb build 2>&1 | tee build.log
 
