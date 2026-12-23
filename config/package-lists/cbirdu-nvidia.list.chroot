@@ -1,4 +1,5 @@
-# nvidia-driver - PAS en live, a installer apres sur systeme installe
+# Pilote NVIDIA proprietaire, LIGHT et PRO
 firmware-nvidia-graphics
 firmware-nvidia-gsp
 firmware-amd-graphics
+nvidia-driver

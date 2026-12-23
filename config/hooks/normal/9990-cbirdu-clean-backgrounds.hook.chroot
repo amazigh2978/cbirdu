@@ -1,17 +1,9 @@
 #!/bin/sh
 set -e
-# Nettoie les fonds Debian, garde xfce et cbirdu
-find /usr/share/backgrounds -mindepth 1 -maxdepth 1 ! -name xfce ! -name cbirdu -exec rm -rf {} +
+# Une seule copie des fonds : /usr/share/backgrounds/cbirdu
+find /usr/share/backgrounds -mindepth 1 -maxdepth 1 ! -name cbirdu -exec rm -rf {} +
 
-# Le fond par defaut Debian devient CBIRDU
-if [ -f /usr/share/images/desktop-base/CBIRDU_003.png ]; then
-  ln -sf CBIRDU_003.png /usr/share/images/desktop-base/default
-  ln -sf /usr/share/images/desktop-base/CBIRDU_003.png /usr/share/images/desktop-base/desktop-background
-fi
-
-# Fonds Debian/XFCE ajoutes par les paquets dans le dossier xfce : on ne garde que les notres
-find /usr/share/backgrounds/xfce -maxdepth 1 \( -type f -o -type l \) \
-  ! -iname 'bee*' ! -iname 'cbirdu*' \
-  ! -name 'Langue.jpg' ! -name 'Langue03.jpg' \
-  ! -name 'Screen1.jpg' ! -name 'wallpaper.jpg' \
-  -delete
+# Fonds et themes Debian : desktop-base et ses meta-paquets
+apt-get remove -y desktop-base task-desktop task-xfce-desktop || true
+rm -rf /usr/share/desktop-base /usr/share/images/desktop-base
+ln -sfn cbirdu /usr/share/backgrounds/xfce

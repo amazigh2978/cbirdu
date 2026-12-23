@@ -9,3 +9,5 @@ calamares-settings-debian
 openssh-server
 avahi-daemon
 rsync
+pciutils
+linux-headers-amd64
