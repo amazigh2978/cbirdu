@@ -194,7 +194,8 @@ mkdir -p config/package-lists
 for f in config/bootstrap; do [ -f "$f" ] && sed -i -E '/^LB_(PARENT_)?ARCHIVE_AREAS=/ { /contrib/! s/"$/ contrib"/; / non-free"/! s/"$/ non-free"/ }' "$f"; done
 echo "Zones depots :"; grep -E "^LB_(PARENT_)?ARCHIVE_AREAS=" config/bootstrap || true
 cat > config/package-lists/cbirdu-nvidia.list.chroot << 'NVEPKG'
-# nvidia-driver - PAS en live, a installer apres sur systeme installe
+nvidia-driver
+linux-headers-amd64
 firmware-nvidia-graphics
 firmware-nvidia-gsp
 firmware-amd-graphics
@@ -458,7 +459,7 @@ verif "image de verrouillage"          chroot/usr/share/cbirdu/lockscreen.jpg
 verif "configuration LightDM"          chroot/etc/lightdm/lightdm-gtk-greeter.conf.d/99-cbirdu.conf
 verif "GRUB du systeme installe"       chroot/etc/default/grub.d/99-cbirdu.cfg
 verif "image GRUB du systeme installe" chroot/usr/share/cbirdu/grub-background.png
-echo "  Theme Plymouth actif : $(readlink chroot/etc/alternatives/default.plymouth 2>/dev/null || echo 'non defini')"
+echo "  Theme Plymouth actif : $(grep '^Theme=' chroot/etc/plymouth/plymouthd.conf 2>/dev/null || echo 'non defini')"
 echo "  Titre du menu ISOLINUX :"
 { grep -n "menu title" binary/isolinux/menu.cfg || true; } | sed 's/^/    /'
 echo "  Images du dossier cbirdu : $(ls chroot/usr/share/backgrounds/cbirdu/*.jpg 2>/dev/null | wc -l)"
