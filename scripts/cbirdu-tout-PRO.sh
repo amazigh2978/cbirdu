@@ -156,8 +156,21 @@ $IM "$IMG" -resize 1920x1080^ -gravity east -extent 1920x1080 -alpha off -strip 
 cat > "$INC/etc/default/grub.d/99-cbirdu.cfg" << 'GRUBEOF'
 GRUB_DISTRIBUTOR="CBIRDU Linux"
 GRUB_BACKGROUND="/usr/share/cbirdu/grub-background.png"
-GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash modprobe.blacklist=nouveau nvidia-drm.modeset=1"
 GRUBEOF
+
+mkdir -p "$INC/etc/X11/xorg.conf.d" "$INC/etc/modprobe.d"
+cat > "$INC/etc/X11/xorg.conf.d/10-nvidia.conf" << 'NVEOF'
+Section "OutputClass"
+ Identifier "nvidia"
+ MatchDriver "nvidia-drm"
+ Driver "nvidia"
+ Option "AllowEmptyInitialConfiguration"
+ Option "PrimaryGPU" "yes"
+ ModulePath "/usr/lib/nvidia/current"
+EndSection
+NVEOF
+printf "blacklist nouveau\noptions nouveau modeset=0\n" > "$INC/etc/modprobe.d/blacklist-nouveau.conf"
 
 # Lanceurs du bureau : l'icone d'installation n'a de sens qu'en session live
 cat > "$INC/usr/local/bin/cbirdu-trust-launchers" << 'TRUSTEOF'
@@ -194,8 +207,7 @@ mkdir -p config/package-lists
 for f in config/bootstrap; do [ -f "$f" ] && sed -i -E '/^LB_(PARENT_)?ARCHIVE_AREAS=/ { /contrib/! s/"$/ contrib"/; / non-free"/! s/"$/ non-free"/ }' "$f"; done
 echo "Zones depots :"; grep -E "^LB_(PARENT_)?ARCHIVE_AREAS=" config/bootstrap || true
 cat > config/package-lists/cbirdu-nvidia.list.chroot << 'NVEPKG'
-nvidia-driver
-linux-headers-amd64
+# nvidia-driver - PAS en live, a installer apres sur systeme installe
 firmware-nvidia-graphics
 firmware-nvidia-gsp
 firmware-amd-graphics
@@ -216,171 +228,135 @@ cat > "$INC/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml" << 'XFCE
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitor1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorDisplayPort-0" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorDisplayPort-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorHDMI-0" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorDP-0" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-        </property>
-      </property>
-      <property name="monitorDP-2" type="empty">
-        <property name="workspace0" type="empty">
-          <property name="color-style" type="int" value="0" />
-          <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-        </property>
-      </property>
-      <property name="monitorDP-3" type="empty">
-        <property name="workspace0" type="empty">
-          <property name="color-style" type="int" value="0" />
-          <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-        </property>
-      </property>
-      <property name="monitorDP-4" type="empty">
-        <property name="workspace0" type="empty">
-          <property name="color-style" type="int" value="0" />
-          <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-        </property>
-      </property>
-      <property name="monitorDP-5" type="empty">
-        <property name="workspace0" type="empty">
-          <property name="color-style" type="int" value="0" />
-          <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorDVI-0" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorDVI-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="last-single-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorVirtual-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorVGA-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorHDMI-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorHDMI-A-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorDP-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitoreDP-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitorLVDS-1" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
       <property name="monitordefault" type="empty">
         <property name="workspace0" type="empty">
           <property name="color-style" type="int" value="0" />
           <property name="image-style" type="int" value="5" />
-          <property name="last-image" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
-          <property name="image-path" type="string" value="/usr/share/backgrounds/cbirdu/CBIRDU_003.jpg" />
+          <property name="last-image" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
+          <property name="image-path" type="string" value="/usr/share/backgrounds/xfce/CBIRDU_003.jpg" />
         </property>
       </property>
     </property>
@@ -466,7 +442,6 @@ done
 echo "Connexion OK (github.com, ollama.com)"
 sudo lb clean
 git checkout -- config/
-sed -i 's/qwen2.5:[37]b/qwen2.5:7b/g' config/hooks/normal/99-install-ollama.chroot
 lb config --apt-source-archives false --bootappend-live "boot=live components quiet splash nouveau.modeset=0 amdgpu.modeset=1" --bootappend-live-failsafe "boot=live components quiet splash nomodeset"
 sudo lb build 2>&1 | tee build.log
 
@@ -495,7 +470,7 @@ verif "image de verrouillage"          chroot/usr/share/cbirdu/lockscreen.jpg
 verif "configuration LightDM"          chroot/etc/lightdm/lightdm-gtk-greeter.conf.d/99-cbirdu.conf
 verif "GRUB du systeme installe"       chroot/etc/default/grub.d/99-cbirdu.cfg
 verif "image GRUB du systeme installe" chroot/usr/share/cbirdu/grub-background.png
-echo "  Theme Plymouth actif : $(grep '^Theme=' chroot/etc/plymouth/plymouthd.conf 2>/dev/null || echo 'non defini')"
+echo "  Theme Plymouth actif : $(readlink chroot/etc/alternatives/default.plymouth 2>/dev/null || echo 'non defini')"
 echo "  Titre du menu ISOLINUX :"
 { grep -n "menu title" binary/isolinux/menu.cfg || true; } | sed 's/^/    /'
 echo "  Images du dossier cbirdu : $(ls chroot/usr/share/backgrounds/cbirdu/*.jpg 2>/dev/null | wc -l)"
