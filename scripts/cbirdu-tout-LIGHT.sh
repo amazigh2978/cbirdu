@@ -203,6 +203,7 @@ fi
 
 # ---------------------------------------------------------------------------
 etape "6.5/7  Pilote 【entity-NVIDIA¦canonical_name=NVIDIA】 550 + firmwares (corrige le 800x600 en live)"
+sed -i -E "s/qwen2.5:[0-9]+b/qwen2.5:3b/" config/hooks/normal/99-install-ollama.chroot
 mkdir -p config/package-lists
 for f in config/bootstrap; do [ -f "$f" ] && sed -i -E '/^LB_(PARENT_)?ARCHIVE_AREAS=/ { /contrib/! s/"$/ contrib"/; / non-free"/! s/"$/ non-free"/ }' "$f"; done
 echo "Zones depots :"; grep -E "^LB_(PARENT_)?ARCHIVE_AREAS=" config/bootstrap || true
