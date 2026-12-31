@@ -208,7 +208,7 @@ mkdir -p config/package-lists
 for f in config/bootstrap; do [ -f "$f" ] && sed -i -E '/^LB_(PARENT_)?ARCHIVE_AREAS=/ { /contrib/! s/"$/ contrib"/; / non-free"/! s/"$/ non-free"/ }' "$f"; done
 echo "Zones depots :"; grep -E "^LB_(PARENT_)?ARCHIVE_AREAS=" config/bootstrap || true
 cat > config/package-lists/cbirdu-nvidia.list.chroot << 'NVEPKG'
-# nvidia-driver - PAS en live, a installer apres sur systeme installe
+nvidia-driver
 firmware-nvidia-graphics
 firmware-nvidia-gsp
 firmware-amd-graphics
@@ -443,7 +443,7 @@ done
 echo "Connexion OK (github.com, ollama.com)"
 sudo lb clean
 git checkout -- config/
-lb config --apt-source-archives false --bootappend-live "boot=live components quiet splash nouveau.modeset=0 amdgpu.modeset=1" --bootappend-live-failsafe "boot=live components quiet splash nomodeset"
+lb config --apt-source-archives false --bootappend-live "boot=live components quiet splash modprobe.blacklist=nouveau nvidia-drm.modeset=1 amdgpu.modeset=1" --bootappend-live-failsafe "boot=live components quiet splash nomodeset"
 sudo lb build 2>&1 | tee build.log
 
 if [ ! -f live-image-amd64.hybrid.iso ]; then
