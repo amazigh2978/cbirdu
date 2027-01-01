@@ -8,7 +8,7 @@ set -o pipefail
 
 BUILD=/home/amcum/CBIRDU_Build
 COLL=/home/amcum/Images/CBIRDU_collection
-NOM="CBIRDU_LINUX-2976.1"
+NOM="CBIRDU_LINUX-LIGHT-2976.1"
 SANS_BUILD=0
 TITRE_SEUL=0
 for a in "$@"; do
