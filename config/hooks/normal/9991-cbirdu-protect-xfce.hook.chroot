@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+# Xfce ne doit jamais partir en autoremove
+apt-mark manual task-xfce-desktop xfce4 xfce4-session lightdm

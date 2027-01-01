@@ -3,7 +3,5 @@ set -e
 # Une seule copie des fonds : /usr/share/backgrounds/cbirdu
 find /usr/share/backgrounds -mindepth 1 -maxdepth 1 ! -name cbirdu -exec rm -rf {} +
 
-# Fonds et themes Debian : desktop-base et ses meta-paquets
-apt-get remove -y desktop-base task-desktop task-xfce-desktop || true
-rm -rf /usr/share/desktop-base /usr/share/images/desktop-base
+# Ne jamais retirer desktop-base : il tient task-xfce-desktop
 ln -sfn cbirdu /usr/share/backgrounds/xfce
