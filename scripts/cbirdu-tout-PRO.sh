@@ -469,6 +469,9 @@ verif "identite os-release"            chroot/usr/share/cbirdu/os-release
 verif "theme Plymouth cbirdu"          chroot/usr/share/plymouth/themes/cbirdu/cbirdu.plymouth
 verif "image de verrouillage"          chroot/usr/share/cbirdu/lockscreen.jpg
 verif "configuration LightDM"          chroot/etc/lightdm/lightdm-gtk-greeter.conf.d/99-cbirdu.conf
+verif "session Xfce"                 chroot/usr/bin/xfce4-session
+verif "gestionnaire de fenetres Xfce"  chroot/usr/bin/xfwm4
+verif "meta-paquet task-xfce-desktop" chroot/usr/share/doc/task-xfce-desktop
 verif "GRUB du systeme installe"       chroot/etc/default/grub.d/99-cbirdu.cfg
 verif "image GRUB du systeme installe" chroot/usr/share/cbirdu/grub-background.png
 echo "  Theme Plymouth actif : $(readlink chroot/etc/alternatives/default.plymouth 2>/dev/null || echo 'non defini')"
