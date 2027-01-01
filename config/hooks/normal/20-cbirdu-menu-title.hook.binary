@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 # Remplace le titre du menu principal ISOLINUX ("Boot menu")
-F=binary/isolinux/menu.cfg
+F=isolinux/menu.cfg
 if [ -f "$F" ]; then
   sed -i '0,/^[[:space:]]*menu title .*/s//menu title CBIRDU LINUX PRO 2976.1/' "$F"
   echo "Titre du menu :"

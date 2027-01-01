@@ -404,7 +404,7 @@ cat > config/hooks/normal/20-cbirdu-menu-title.hook.binary << 'TITLEEOF'
 #!/bin/sh
 set -e
 # Remplace le titre du menu principal ISOLINUX ("Boot menu")
-F=binary/isolinux/menu.cfg
+F=isolinux/menu.cfg
 if [ -f "$F" ]; then
   sed -i '0,/^[[:space:]]*menu title .*/s//menu title CBIRDU LINUX LIGHT 2976.1/' "$F"
   echo "Titre du menu :"
@@ -474,7 +474,7 @@ verif "gestionnaire de fenetres Xfce"  chroot/usr/bin/xfwm4
 verif "meta-paquet task-xfce-desktop" chroot/usr/share/doc/task-xfce-desktop
 verif "GRUB du systeme installe"       chroot/etc/default/grub.d/99-cbirdu.cfg
 verif "image GRUB du systeme installe" chroot/usr/share/cbirdu/grub-background.png
-echo "  Theme Plymouth actif : $(readlink chroot/etc/alternatives/default.plymouth 2>/dev/null || echo 'non defini')"
+echo "  Theme Plymouth actif : $(grep '^Theme=' chroot/etc/plymouth/plymouthd.conf 2>/dev/null || echo 'non defini')"
 echo "  Titre du menu ISOLINUX :"
 { grep -n "menu title" binary/isolinux/menu.cfg || true; } | sed 's/^/    /'
 echo "  Images du dossier cbirdu : $(ls chroot/usr/share/backgrounds/cbirdu/*.jpg 2>/dev/null | wc -l)"

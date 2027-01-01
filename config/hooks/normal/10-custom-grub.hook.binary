@@ -3,7 +3,7 @@ set -e
 
 echo "=== Personnalisation de GRUB pour CBIRDU (binary hook) ==="
 
-GRUB_CFG="binary/boot/grub/grub.cfg"
+GRUB_CFG="boot/grub/grub.cfg"
 
 if [ ! -f "$GRUB_CFG" ]; then
     echo "Attention : $GRUB_CFG introuvable. Le hook est ignoré."
@@ -15,13 +15,12 @@ cat << 'GRUBEOF' >> "$GRUB_CFG"
 # --- Debut personnalisation CBIRDU ---
 insmod gfxterm
 insmod png
-insmod vbe
 
 set gfxmode=1024x768
 set gfxpayload=keep
 terminal_output gfxterm
 
-set background_image=/boot/grub/cbirdu_splash_grub.png
+background_image /boot/grub/splash.png
 set menu_position=center
 
 set color_normal=white/black
